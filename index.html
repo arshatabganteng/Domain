@@ -6,17 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sukuna | Portfolio</title>
 
-<style>
-@font-face {
-  font-family: "Milky Biscuit";
-  src: url("https://static.wfonts.com/data/2026/12/01/milky-biscuit/Milky%20Biscuit.woff") format("woff");
-  font-display: swap;
-}
+<!-- FONT MILKY BISCUIT DARI WEB -->
+<link href="https://fonts.cdnfonts.com/css/milky-biscuit" rel="stylesheet">
 
+<style>
 :root {
   --red: #e50925;
   --dark: #080808;
-  --panel: rgba(15, 15, 15, .88);
+  --panel: rgba(12,12,12,.88);
   --white: #f5f5f5;
 }
 
@@ -37,6 +34,8 @@ body {
   overflow-x: hidden;
 }
 
+/* VIDEO BACKGROUND */
+
 #bg-video {
   position: fixed;
   inset: 0;
@@ -52,12 +51,14 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0,0,0,.92),
-    rgba(0,0,0,.55),
-    rgba(90,0,0,.2)
+    rgba(0,0,0,.95),
+    rgba(0,0,0,.6),
+    rgba(80,0,0,.3)
   );
   z-index: -2;
 }
+
+/* NAVBAR */
 
 header {
   position: fixed;
@@ -67,7 +68,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(0,0,0,.65);
+  background: rgba(0,0,0,.7);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(229,9,37,.3);
   z-index: 100;
@@ -76,7 +77,7 @@ header {
 .logo {
   color: var(--red);
   font-size: 28px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   text-shadow: 0 0 15px #e50925;
 }
 
@@ -94,6 +95,8 @@ nav a {
 nav a:hover {
   color: var(--red);
 }
+
+/* SECTION */
 
 section {
   padding: 100px 8%;
@@ -127,13 +130,14 @@ section {
 .btn {
   display: inline-block;
   padding: 13px 25px;
-  margin-top: 25px;
+  margin-top: 20px;
   border: 1px solid var(--red);
   background: var(--red);
   color: white;
   text-decoration: none;
   border-radius: 6px;
   cursor: pointer;
+  font-family: inherit;
   transition: .3s;
 }
 
@@ -183,7 +187,9 @@ section {
   font-size: 26px;
 }
 
-input, textarea, select {
+/* INPUTS */
+
+input, textarea {
   width: 100%;
   padding: 13px;
   margin: 8px 0;
@@ -196,9 +202,11 @@ input, textarea, select {
   outline: none;
 }
 
-input:focus, textarea:focus {
+input:focus {
   border-color: var(--red);
 }
+
+/* AI CHAT */
 
 .chat-box {
   height: 280px;
@@ -223,6 +231,8 @@ input:focus, textarea:focus {
 .ai {
   color: #eee;
 }
+
+/* CALCULATOR */
 
 .calculator {
   max-width: 350px;
@@ -257,6 +267,8 @@ input:focus, textarea:focus {
   background: var(--red);
 }
 
+/* GAMES */
+
 .game-area {
   text-align: center;
 }
@@ -290,6 +302,8 @@ footer {
   color: #999;
 }
 
+/* MOBILE */
+
 @media(max-width:700px) {
   header {
     padding: 15px 5%;
@@ -297,7 +311,7 @@ footer {
 
   nav {
     gap: 10px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .logo {
@@ -313,13 +327,17 @@ footer {
 
 <body>
 
+<!-- BACKGROUND SUKUNA -->
 <video autoplay muted loop playsinline id="bg-video">
   <source src="assets/sukuna.mp4" type="video/mp4">
 </video>
+
 <div class="overlay"></div>
 
+<!-- NAVBAR -->
 <header>
   <div class="logo">SUKUNA</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
@@ -329,20 +347,27 @@ footer {
   </nav>
 </header>
 
+<!-- HOME -->
 <section class="hero" id="home">
   <small>THE KING OF CURSES</small>
+
   <h1>WELCOME<br>TO MY DOMAIN</h1>
+
   <p>
-    Dark portfolio website dengan AI assistant,
-    mini games, calculator dan dunia Sukuna.
+    Dark portfolio website with AI assistant,
+    mini games, calculator and Sukuna's domain.
   </p>
+
   <a class="btn" href="#projects">Explore Domain</a>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
   <h2 class="section-title">About Me</h2>
+
   <div class="panel">
     <h3>Ryomen Sukuna</h3>
+
     <p>
       Welcome to my domain. Website ini adalah portfolio
       dengan tema dark red, anime atmosphere dan fitur
@@ -351,44 +376,69 @@ footer {
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
   <h2 class="section-title">My Projects</h2>
+
   <div class="grid">
+
     <div class="card">
       <h3>AI Assistant</h3>
       <p>Chat dengan AI yang terhubung ke Grok API.</p>
     </div>
+
     <div class="card">
       <h3>Calculator</h3>
       <p>Kalkulator sederhana untuk menghitung angka.</p>
     </div>
+
     <div class="card">
       <h3>Mini Games</h3>
       <p>Main game langsung dari portfolio website.</p>
     </div>
+
   </div>
 </section>
 
+<!-- GROK AI -->
 <section id="ai">
   <h2 class="section-title">Grok AI</h2>
+
   <div class="panel">
+
     <div class="chat-box" id="chatBox">
       <div class="message ai">
         <b>Grok:</b> Welcome to my domain. Ask me anything.
       </div>
     </div>
 
-    <input id="chatInput" placeholder="Tanya sesuatu ke Grok...">
-    <button class="btn" onclick="sendChat()">Send Message</button>
+    <input
+      id="chatInput"
+      placeholder="Tanya sesuatu ke Grok..."
+    >
+
+    <button class="btn" onclick="sendChat()">
+      Send Message
+    </button>
+
   </div>
 </section>
 
+<!-- CALCULATOR -->
 <section id="calculator">
   <h2 class="section-title">Calculator</h2>
+
   <div class="panel calculator">
-    <input class="calc-display" id="calcDisplay" readonly value="0">
+
+    <input
+      class="calc-display"
+      id="calcDisplay"
+      readonly
+      value="0"
+    >
 
     <div class="calc-buttons">
+
       <button onclick="clearCalc()">AC</button>
       <button onclick="delCalc()">DEL</button>
       <button onclick="appendCalc('/')">÷</button>
@@ -413,30 +463,55 @@ footer {
       <button onclick="appendCalc('.')">.</button>
       <button onclick="appendCalc('(')">(</button>
       <button onclick="appendCalc(')')">)</button>
+
     </div>
   </div>
 </section>
 
+<!-- MINI GAMES -->
 <section id="games">
   <h2 class="section-title">Mini Games</h2>
 
   <div class="grid">
 
+    <!-- GUESS NUMBER -->
     <div class="card game-area">
       <h3>Guess The Number</h3>
+
       <p>Tebak angka 1 sampai 20.</p>
-      <input type="number" id="guessInput" min="1" max="20" placeholder="Masukkan angka">
-      <button class="btn" onclick="guessNumber()">Tebak</button>
+
+      <input
+        type="number"
+        id="guessInput"
+        min="1"
+        max="20"
+        placeholder="Masukkan angka"
+      >
+
+      <button class="btn" onclick="guessNumber()">
+        Tebak
+      </button>
+
       <p id="guessResult">Good luck!</p>
-      <button class="btn" onclick="resetGuess()">Restart</button>
+
+      <button class="btn" onclick="resetGuess()">
+        Restart
+      </button>
     </div>
 
+    <!-- TIC TAC TOE -->
     <div class="card game-area">
       <h3>Tic Tac Toe</h3>
+
       <p>Lu X, komputer O.</p>
+
       <div id="tic-board"></div>
+
       <p id="ticResult">Your turn!</p>
-      <button class="btn" onclick="resetTic()">Restart Game</button>
+
+      <button class="btn" onclick="resetTic()">
+        Restart Game
+      </button>
     </div>
 
   </div>
@@ -447,7 +522,11 @@ footer {
 </footer>
 
 <script>
+
+// ======================
 // GROK AI CHAT
+// ======================
+
 async function sendChat() {
   const input = document.getElementById("chatInput");
   const chatBox = document.getElementById("chatBox");
@@ -455,9 +534,11 @@ async function sendChat() {
 
   if (!message) return;
 
-  chatBox.innerHTML += `
-    <div class="message user"><b>Lu:</b> ${escapeHTML(message)}</div>
-  `;
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.innerHTML = "<b>Lu:</b> " + escapeHTML(message);
+
+  chatBox.appendChild(userMessage);
 
   input.value = "";
   chatBox.scrollTop = chatBox.scrollHeight;
@@ -465,6 +546,7 @@ async function sendChat() {
   const loading = document.createElement("div");
   loading.className = "message ai";
   loading.textContent = "Grok sedang berpikir...";
+
   chatBox.appendChild(loading);
 
   try {
@@ -473,10 +555,13 @@ async function sendChat() {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message })
+      body: JSON.stringify({
+        message: message
+      })
     });
 
     const data = await response.json();
+
     loading.remove();
 
     if (!response.ok) {
@@ -485,11 +570,15 @@ async function sendChat() {
 
     const answer = document.createElement("div");
     answer.className = "message ai";
-    answer.innerHTML = "<b>Grok:</b> " + escapeHTML(data.reply || "No response");
+    answer.innerHTML =
+      "<b>Grok:</b> " + escapeHTML(data.reply || "No response");
+
     chatBox.appendChild(answer);
 
   } catch (error) {
-    loading.textContent = "Gagal menghubungi Grok. Cek API atau koneksi.";
+    loading.textContent =
+      "Gagal menghubungi Grok. Cek API atau koneksi.";
+
     console.error(error);
   }
 
@@ -507,15 +596,23 @@ function escapeHTML(text) {
 }
 
 document.getElementById("chatInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") sendChat();
+  if (e.key === "Enter") {
+    sendChat();
+  }
 });
 
 
+// ======================
 // CALCULATOR
+// ======================
+
 const calcDisplay = document.getElementById("calcDisplay");
 
 function appendCalc(value) {
-  if (calcDisplay.value === "0" || calcDisplay.value === "Error") {
+  if (
+    calcDisplay.value === "0" ||
+    calcDisplay.value === "Error"
+  ) {
     calcDisplay.value = value;
   } else {
     calcDisplay.value += value;
@@ -527,7 +624,8 @@ function clearCalc() {
 }
 
 function delCalc() {
-  calcDisplay.value = calcDisplay.value.slice(0, -1) || "0";
+  calcDisplay.value =
+    calcDisplay.value.slice(0, -1) || "0";
 }
 
 function calculate() {
@@ -539,24 +637,33 @@ function calculate() {
   }
 
   try {
-    const result = Function('"use strict"; return (' + expression + ')')();
+    const result = Function(
+      '"use strict"; return (' + expression + ')'
+    )();
 
     if (!Number.isFinite(result)) {
       calcDisplay.value = "Error";
     } else {
       calcDisplay.value = String(result);
     }
+
   } catch {
     calcDisplay.value = "Error";
   }
 }
 
 
+// ======================
 // GUESS NUMBER
+// ======================
+
 let secretNumber = Math.floor(Math.random() * 20) + 1;
 
 function guessNumber() {
-  const value = Number(document.getElementById("guessInput").value);
+  const value = Number(
+    document.getElementById("guessInput").value
+  );
+
   const result = document.getElementById("guessResult");
 
   if (!value || value < 1 || value > 20) {
@@ -575,51 +682,73 @@ function guessNumber() {
 
 function resetGuess() {
   secretNumber = Math.floor(Math.random() * 20) + 1;
+
   document.getElementById("guessInput").value = "";
-  document.getElementById("guessResult").textContent = "Game baru dimulai!";
+
+  document.getElementById("guessResult").textContent =
+    "Game baru dimulai!";
 }
 
 
+// ======================
 // TIC TAC TOE
+// ======================
+
 let board = Array(9).fill("");
 let gameOver = false;
 
 function drawBoard() {
   const container = document.getElementById("tic-board");
+
   container.innerHTML = "";
 
   board.forEach((value, index) => {
     const button = document.createElement("button");
+
     button.textContent = value;
+
     button.onclick = () => playerMove(index);
+
     container.appendChild(button);
   });
 }
 
 function checkWinner(player) {
   const wins = [
-    [0,1,2], [3,4,5], [6,7,8],
-    [0,3,6], [1,4,7], [2,5,8],
-    [0,4,8], [2,4,6]
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
   ];
 
-  return wins.some(combo => combo.every(index => board[index] === player));
+  return wins.some(combo =>
+    combo.every(index => board[index] === player)
+  );
 }
 
 function playerMove(index) {
   if (board[index] || gameOver) return;
 
   board[index] = "X";
+
   drawBoard();
 
   if (checkWinner("X")) {
-    document.getElementById("ticResult").textContent = "Lu menang!";
+    document.getElementById("ticResult").textContent =
+      "Lu menang!";
+
     gameOver = true;
     return;
   }
 
   if (board.every(cell => cell)) {
-    document.getElementById("ticResult").textContent = "Seri!";
+    document.getElementById("ticResult").textContent =
+      "Seri!";
+
     gameOver = true;
     return;
   }
@@ -636,15 +765,24 @@ function computerMove() {
 
   if (!available.length) return;
 
-  const move = available[Math.floor(Math.random() * available.length)];
+  const move = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
   board[move] = "O";
+
   drawBoard();
 
   if (checkWinner("O")) {
-    document.getElementById("ticResult").textContent = "Komputer menang!";
+    document.getElementById("ticResult").textContent =
+      "Komputer menang!";
+
     gameOver = true;
+
   } else if (board.every(cell => cell)) {
-    document.getElementById("ticResult").textContent = "Seri!";
+    document.getElementById("ticResult").textContent =
+      "Seri!";
+
     gameOver = true;
   }
 }
@@ -652,11 +790,15 @@ function computerMove() {
 function resetTic() {
   board = Array(9).fill("");
   gameOver = false;
-  document.getElementById("ticResult").textContent = "Your turn!";
+
+  document.getElementById("ticResult").textContent =
+    "Your turn!";
+
   drawBoard();
 }
 
 drawBoard();
+
 </script>
 
 </body>

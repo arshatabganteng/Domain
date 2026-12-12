@@ -1,0 +1,24 @@
+/* VIDEO BACKGROUND SUKUNA */
+#bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+  filter: brightness(75%) contrast(110%) saturate(120%);
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.45),
+    rgba(0,0,0,.20),
+    rgba(80,0,0,.12)
+  );
+  z-index: -2;
+  pointer-events: none;
+}

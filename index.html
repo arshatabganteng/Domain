@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sukuna | Portfolio</title>
+<title>Sukuna | Güler AI Portfolio</title>
 
 <link href="https://fonts.cdnfonts.com/css/milky-biscuit" rel="stylesheet">
 
@@ -237,7 +237,7 @@ input:focus, textarea:focus {
   box-shadow: 0 0 10px rgba(229,9,37,.2);
 }
 
-/* CHAT */
+/* GÜLER AI CHAT */
 
 .chat-box {
   height: 320px;
@@ -462,7 +462,7 @@ footer {
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
-    <a href="#ai">AI</a>
+    <a href="#ai">Güler AI</a>
     <a href="#calculator">Calculator</a>
     <a href="#games">Games</a>
   </nav>
@@ -475,7 +475,7 @@ footer {
   <h1>WELCOME<br>TO MY DOMAIN</h1>
 
   <p>
-    Dark portfolio website with AI assistant,
+    Dark portfolio website with Güler AI assistant,
     mini games, calculator and Sukuna's domain.
   </p>
 
@@ -505,8 +505,8 @@ footer {
 
   <div class="grid">
     <div class="card">
-      <h3>AI Assistant</h3>
-      <p>Chat dengan AI yang terhubung ke Grok API.</p>
+      <h3>Güler AI</h3>
+      <p>Chat dengan Güler AI assistant yang terhubung ke API AI.</p>
     </div>
 
     <div class="card">
@@ -521,19 +521,19 @@ footer {
   </div>
 </section>
 
-<!-- GROK AI -->
+<!-- GÜLER AI -->
 <section id="ai">
-  <h2 class="section-title">Grok AI</h2>
+  <h2 class="section-title">Güler AI</h2>
 
   <div class="panel">
     <div class="chat-box" id="chatBox">
       <div class="message ai">
-        <b>Grok:</b> Welcome to my domain. Ask me anything.
+        <b>Güler:</b> Welcome to my domain. Ask me anything.
       </div>
     </div>
 
     <div class="chat-actions">
-      <input id="chatInput" placeholder="Tanya sesuatu ke Grok...">
+      <input id="chatInput" placeholder="Tanya sesuatu ke Güler...">
       <button class="btn" id="sendBtn" onclick="sendChat()">Send Message</button>
     </div>
   </div>
@@ -614,13 +614,13 @@ footer {
 </section>
 
 <footer>
-  <p>© 2026 Sukuna Domain | Portfolio</p>
+  <p>© 2026 Sukuna Domain | Powered by Güler AI</p>
 </footer>
 
 <script>
 
 // ======================
-// GROK AI CHAT
+// GÜLER AI CHAT
 // ======================
 
 async function sendChat() {
@@ -644,7 +644,7 @@ async function sendChat() {
 
   const loading = document.createElement("div");
   loading.className = "message ai";
-  loading.textContent = "Grok sedang berpikir...";
+  loading.textContent = "Güler sedang berpikir...";
 
   chatBox.appendChild(loading);
   chatBox.scrollTop = chatBox.scrollHeight;
@@ -669,13 +669,13 @@ async function sendChat() {
     const answer = document.createElement("div");
     answer.className = "message ai";
     answer.innerHTML =
-      "<b>Grok:</b> " + escapeHTML(data.reply || "No response");
+      "<b>Güler:</b> " + escapeHTML(data.reply || "No response");
 
     chatBox.appendChild(answer);
 
   } catch (error) {
     loading.textContent =
-      "Gagal menghubungi Grok. Cek API, koneksi, atau server.";
+      "Güler gagal merespons. Cek API, koneksi, atau server.";
 
     console.error(error);
   }

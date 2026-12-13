@@ -1,82 +1,45 @@
-
 export default async function handler(req, res) {
-  // Hanya menerima POST
   if (req.method !== "POST") {
     return res.status(405).json({
-      error: "Method tidak diizinkan. Gunakan POST."
+      error: "Method not allowed"
     });
   }
 
   try {
-    // API key wajib disimpan di Environment Variables server
-    const apiKey = process.env.XAI_API_KEY;
+    const { message, messages } = req.body || {};
 
-    if (!apiKey) {
-      return res.status(500).json({
-        error: "XAI_API_KEY belum dipasang di Environment Variables."
-      });
-    }
+    const chatMessages = Array.isArray(messages)
+      ? messages
+      : [
+          {
+            role: "user",
+            content: String(message || "")
+          }
+        ];
 
-    // Ambil pesan dari frontend
-    const { message } = req.body || {};
-
-    if (!message || typeof message !== "string") {
+    if (!chatMessages.length) {
       return res.status(400).json({
-        error: "Pesan tidak boleh kosong."
+        error: "Pesan kosong."
       });
     }
 
-    const userMessage = message.trim();
-
-    if (!userMessage) {
-      return res.status(400).json({
-        error: "Masukkan pesan terlebih dahulu."
-      });
-    }
-
-    // Batas input untuk mencegah request terlalu besar
-    if (userMessage.length > 4000) {
-      return res.status(400).json({
-        error: "Pesan terlalu panjang. Maksimal 4000 karakter."
-      });
-    }
-
-    // Request ke xAI API
     const response = await fetch(
-      "https://api.x.ai/v1/chat/completions",
+      "https://enrai.web.id/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
+          "Authorization": `Bearer ${process.env.ENRAI_API_KEY}`
         },
         body: JSON.stringify({
-          model: "grok-4.3",
+          model: "Chatgpt",
           messages: [
             {
               role: "system",
-              content: `
-Kamu adalah Güler AI, asisten AI yang ramah,
-cerdas, santai, dan membantu.
-
-Gunakan bahasa yang sesuai dengan bahasa user.
-Jika user berbicara bahasa Indonesia, jawab dalam bahasa Indonesia.
-Jika user berbicara bahasa Inggris, jawab dalam bahasa Inggris.
-
-Jawab dengan jelas, natural, dan tidak bertele-tele.
-Bantu user belajar, coding, membuat website, dan memahami berbagai topik.
-
-Nama kamu adalah Güler AI.
-Jangan memperkenalkan dirimu sebagai Grok kecuali user
-secara khusus bertanya tentang model atau teknologi yang digunakan.
-              `.trim()
+              content: "Kamu adalah AI assistant yang pintar, ramah, dan membantu. Gunakan bahasa Indonesia yang santai dan mudah dipahami."
             },
-            {
-              role: "user",
-              content: userMessage
-            }
+            ...chatMessages
           ],
-          max_completion_tokens: 1000,
           temperature: 0.7
         })
       }
@@ -84,30 +47,21 @@ secara khusus bertanya tentang model atau teknologi yang digunakan.
 
     const data = await response.json();
 
-    // Jika API mengembalikan error
     if (!response.ok) {
-      console.error("xAI API Error:", data);
-
       return res.status(response.status).json({
-        error: data.error?.message || "Güler AI API mengalami error."
+        error: data.error?.message || "Enrai API gagal."
       });
     }
 
-    // Ambil jawaban AI
-    const reply =
-      data.choices?.[0]?.message?.content ||
-      "Güler belum bisa memberikan jawaban.";
-
     return res.status(200).json({
-      reply: reply,
-      ai: "Güler"
+      reply: data.choices?.[0]?.message?.content || "Tidak ada jawaban dari AI."
     });
 
   } catch (error) {
-    console.error("Server Error:", error);
+    console.error("Chat Error:", error);
 
     return res.status(500).json({
-      error: "Terjadi kesalahan pada server Güler AI."
+      error: "Terjadi kesalahan pada server."
     });
   }
 }
